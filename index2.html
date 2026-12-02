@@ -1,27 +1,284 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tillverkning av stridsmaskiner/vapen</title>
-  <style>
-    html {background: #000}
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 2rem; line-height: 1.6; }
-    header { border-bottom: 1px solid #ddd; margin-bottom: 2rem; }
-    a.knapp { display: inline-block; padding: .6rem 1.2rem; background: #2563eb; color: #fff; border-radius: 6px; text-decoration: none; }
-    
-  h1{color: #fff;}
-  p{color: #fff;}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>War Thunder — Fan Hub</title>
+<style>
+:root {
+  --bg: #0c0c0d;
+  --bg2: #050505;
+  --panel: rgba(255,255,255,.04);
+  --line: rgba(255,255,255,.28);
+  --text: #e6e6e6;
+  --muted: #a8a8a8;
+  --gold: #ffe27a;
+  --white: #ffffff;
+  --side: 250px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--text);
+  font: 16px/1.7 "Segoe UI", Tahoma, Verdana, sans-serif;
+  min-height: 100vh;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3, .brand { font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif; font-stretch: condensed; }
+
+/* Sidomeny */
+.nav { position: fixed; top: 0; left: 0; bottom: 0; width: var(--side); z-index: 50; background: var(--bg2); border-right: 2px solid var(--line); }
+.nav-inner { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding: 28px 18px; height: 100%; }
+.brand { text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.6rem; line-height: 1.1; padding-bottom: 20px; border-bottom: 2px solid var(--line); }
+.brand span { color: var(--gold); display: block; }
+.links { display: flex; flex-direction: column; gap: 2px; }
+.links a { text-decoration: none; padding: 12px 14px; font-weight: 600; color: var(--muted); border-left: 4px solid transparent; transition: background .2s, color .2s; }
+.links a:hover { color: var(--white); background: rgba(255,255,255,.08); }
+.links a.active { color: var(--white); border-left-color: var(--gold); background: rgba(255,255,255,.1); }
+
+main, .foot { margin-left: var(--side); }
+
+/* Vyer */
+.view { display: none; }
+.view.show { display: block; animation: fade .3s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.wrap { max-width: 1050px; margin: 0 auto; padding: 0 36px; }
+
+/* Start */
+.hero { padding: 100px 0 50px; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; color: var(--white); font-weight: 800; max-width: 13ch; }
+.hero p { max-width: 56ch; color: var(--muted); font-size: 1.15rem; margin-top: 24px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding: 30px 0 80px; }
+.tile { display: flex; flex-direction: column; gap: 10px; text-decoration: none; background: var(--panel); border: 2px solid var(--line); padding: 26px 24px; min-height: 240px; position: relative; transition: background .2s, border-color .2s; }
+.tile::after { content: ""; position: absolute; right: -2px; top: -2px; width: 22px; height: 22px; border-top: 5px solid var(--gold); border-right: 5px solid var(--gold); }
+.tile:hover { background: rgba(255,255,255,.1); border-color: var(--gold); }
+.tile svg { width: 60px; height: 60px; stroke: var(--white); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tile h2 { font-size: 1.7rem; color: var(--white); }
+.tile p { color: var(--muted); line-height: 1.55; }
+.tile .go { margin-top: auto; color: var(--gold); font-weight: 700; }
+
+/* Kategorisidor */
+.page-head { padding: 70px 0 30px; border-bottom: 2px solid var(--line); }
+.crumbs { font-size: .92rem; color: var(--muted); margin-bottom: 12px; }
+.crumbs a { color: var(--gold); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.page-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--white); line-height: 1; font-weight: 800; }
+.page-head p { max-width: 60ch; color: var(--muted); margin-top: 16px; font-size: 1.08rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 26px; padding: 40px 0 60px; }
+.card { background: rgba(0,0,0,.7); border: 2px solid var(--line); display: flex; flex-direction: column; }
+.card h3 { font-size: 1.5rem; color: var(--white); padding: 18px 22px 0; }
+.meta { color: var(--gold); font-weight: 600; font-size: .92rem; padding: 2px 22px 0; }
+.card p { color: var(--muted); padding: 12px 22px 20px; line-height: 1.65; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: auto; border-top: 2px solid var(--line); }
+.stat { padding: 12px 14px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; color: var(--white); font-size: 1rem; }
+.stat span { font-size: .8rem; color: var(--muted); }
+
+.other { border-top: 2px solid var(--line); padding: 36px 0 60px; background: var(--bg2); }
+.other h2 { font-size: 1.4rem; color: var(--white); margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chips a { text-decoration: none; padding: 10px 20px; border: 2px solid var(--line); font-weight: 600; transition: all .2s; }
+.chips a:hover { background: var(--gold); color: #0c0c0d; border-color: var(--gold); }
+
+.foot { border-top: 2px solid var(--line); padding: 34px 0; text-align: center; color: var(--muted); background: var(--bg2); }
+.btn { display: inline-block; margin-top: 12px; padding: 12px 24px; border: 2px solid var(--line); text-decoration: none; font-weight: 700; color: var(--white); transition: all .2s; }
+.btn:hover { background: var(--gold); border-color: var(--gold); color: #0c0c0d; }
+
+@media (max-width: 860px) {
+  .nav { position: sticky; width: auto; bottom: auto; border-right: 0; border-bottom: 2px solid var(--line); }
+  .nav-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; height: auto; }
+  .brand { font-size: 1.15rem; padding: 0; border: 0; }
+  .brand span { display: inline; }
+  .links { flex-direction: row; flex-wrap: wrap; gap: 2px; }
+  .links a { padding: 7px 10px; font-size: .88rem; border-left: 0; border-bottom: 3px solid transparent; }
+  .links a.active { border-bottom-color: var(--gold); }
+  main, .foot { margin-left: 0; }
+  .wrap { padding: 0 18px; }
+  .hero { padding: 56px 0 30px; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
-  <header><h1>Villka maskiner/vapen kommer vi prata om</h1></header>
-  <main>
-    <p>:Vapen</p>
-    <p>:stridsvagnar</p>
-    <p>:båtar,ubåtar</p>
-    <p>:flygplan</p>
-    <a href="html1.html">Gå tillbaka</a>
-  </main>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#start">WAR <span>THUNDER</span> Fan Hub</a>
+    <nav class="links" aria-label="Huvudmeny">
+      <a href="#start" data-link="start">Start</a>
+      <a href="#vapen" data-link="vapen">Vapen</a>
+      <a href="#stridsvagnar" data-link="stridsvagnar">Stridsvagnar</a>
+      <a href="#sjo" data-link="sjo">Båtar &amp; ubåtar</a>
+      <a href="#flygplan" data-link="flygplan">Flygplan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- START -->
+  <section class="view" id="view-start">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Så tillverkades stridsmaskinerna.</h1>
+        <p>En översikt över hur vapen, stridsvagnar, fartyg och flygplan byggdes. Sidan handlar om industri och historia, inte om byggbeskrivningar. Välj en kategori.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="tiles">
+        <a class="tile" href="#vapen">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30h34l6-6h12v8H46l-4 4H30l-4 14h-8l3-14H6z"/></svg>
+          <h2>Vapen</h2>
+          <p>Från ritning till färdigt vapen på löpande band.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+        <a class="tile" href="#stridsvagnar">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30h26l4-8h16M36 30V22h10"/><rect x="8" y="30" width="46" height="14" rx="7"/><circle cx="18" cy="37" r="2"/><circle cx="31" cy="37" r="2"/><circle cx="44" cy="37" r="2"/></svg>
+          <h2>Stridsvagnar</h2>
+          <p>Skrov, torn och motor som sätts ihop i fabriken.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+        <a class="tile" href="#sjo">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52l-8 10H14zM20 40V28h20v12M28 28V16h8v12"/></svg>
+          <h2>Båtar &amp; ubåtar</h2>
+          <p>Varv, sektioner, sjösättning och provturer.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+        <a class="tile" href="#flygplan">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c2 0 3 3 3 7v14l24 12v6L35 38v10l7 5v5l-10-3-10 3v-5l7-5V38L5 45v-6l24-12V13c0-4 1-7 3-7z"/></svg>
+          <h2>Flygplan</h2>
+          <p>Delar från många fabriker blir ett flygplan.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATEGORISIDOR (fylls av JavaScript) -->
+  <section class="view" id="view-vapen"></section>
+  <section class="view" id="view-stridsvagnar"></section>
+  <section class="view" id="view-sjo"></section>
+  <section class="view" id="view-flygplan"></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Tillverkning av stridsmaskiner och vapen</p>
+    <a class="btn" href="html1.html">Tillbaka till huvudsidan</a>
+  </div>
+</footer>
+
+<script>
+/* Lägg till eller ändra innehåll här. Varje post blir ett kort. */
+const DATA = {
+  vapen: {
+    title: "Tillverkning av vapen",
+    intro: "Hur handeldvapen och tyngre vapen gick från verkstadsarbete till industriell massproduktion. Sidan beskriver industrin och historien, inte byggbeskrivningar.",
+    items: [
+      { name: "Konstruktion och prov", meta: "Steg 1", text: "Allt börjar med ritningar och prototyper. Armén provar vapnet, och konstruktionen ändras tills det är pålitligt och går att massproducera." },
+      { name: "Utbytbara delar", meta: "Steg 2", text: "Idén om utbytbara delar gjorde att delar från olika fabriker passade ihop och att reparationer i fält blev enkla. Det kräver noggrann mätning och kvalitetskontroll." },
+      { name: "Bearbetning eller pressning", meta: "Steg 3", text: "Delar tillverkades genom metallbearbetning eller genom pressning av plåt. Pressade delar gick snabbare och billigare, vilket MG 42 är ett känt exempel på." },
+      { name: "Montering och besiktning", meta: "Steg 4", text: "Delarna monterades på löpande band. Varje vapen kontrollerades och provades innan det godkändes och levererades." },
+      { name: "Exempel: M1 Garand", meta: "Skala", text: "Tillverkades i USA av bland andra Springfield Armory och Winchester och blev ett av krigets mest tillverkade gevär.", stats: [["5 milj.+","Tillverkade"],["Pressning","MG 42"],["Löpande band","Metod"]] }
+    ]
+  },
+  stridsvagnar: {
+    title: "Tillverkning av stridsvagnar",
+    intro: "En stridsvagn byggs av flera stora delar som ofta kommer från olika fabriker och sätts ihop till slut.",
+    items: [
+      { name: "Konstruktion och prototyp", meta: "Steg 1", text: "Konstruktörerna avväger pansar, eldkraft och rörlighet. Prototyper provkörs i terräng innan serietillverkningen startar." },
+      { name: "Skrov", meta: "Steg 2", text: "Skrovet byggs av pansarplåt som skärs och svetsas eller nitas ihop. T-34 och många senare vagnar fick svetsade skrov." },
+      { name: "Torn", meta: "Steg 3", text: "Torn göts i stålgjuterier eller svetsades av plåt. Gjutning gick snabbt när många torn skulle tillverkas." },
+      { name: "Motor och drivlina", meta: "Steg 4", text: "Motor och transmission byggdes ofta i separata fabriker och lyftes ned i skrovet vid monteringen." },
+      { name: "Slutmontering och provkörning", meta: "Steg 5", text: "Kanon, optik och radio monteras. Varje vagn provkörs och provskjuts innan den lämnar fabriken." },
+      { name: "Exempel: produktionssiffror", meta: "Skala", text: "Siffrorna visar skillnaden mellan massproducerade och dyra, komplicerade konstruktioner.", stats: [["~49 000","M4 Sherman"],["~84 000","T-34 (alla)"],["~1 350","Tiger I"]] }
+    ]
+  },
+  sjo: {
+    title: "Tillverkning av båtar & ubåtar",
+    intro: "Fartyg byggs på varv med bäddar och kranar. Under kriget byggdes många av dem av förtillverkade sektioner.",
+    items: [
+      { name: "Design och planering", meta: "Steg 1", text: "Fartyget ritas i detalj. Planeringen avgör hur skrovet delas upp i sektioner och i vilken ordning de byggs." },
+      { name: "Kölsträckning", meta: "Steg 2", text: "Bygget börjar med kölen, fartygets ryggrad. Från den byggs sedan spant och skrov upp." },
+      { name: "Skrov av sektioner", meta: "Steg 3", text: "Skroven byggdes av sektioner som tillverkades inomhus och lyftes på plats med kranar. Ubåtar har ett tryckskrov som tål vattentrycket, och de sena tyska ubåtarna byggdes av sektioner från flera varv." },
+      { name: "Sjösättning", meta: "Steg 4", text: "Skrovet sjösätts och färdigställs vid kaj. Då monteras maskineri, utrustning, elsystem och inredning." },
+      { name: "Provturer", meta: "Steg 5", text: "Besättningen provar fartyget till sjöss. Ubåtar provas även under vatten innan de tas i tjänst." },
+      { name: "Exempel: Liberty-fartyg", meta: "Skala", text: "Amerikanska lastfartyg som byggdes i stora serier med svetsade förtillverkade sektioner.", stats: [["~2 700","Byggda"],["~4 dagar","Snabbaste bygget"],["Sektioner","Metod"]] }
+    ]
+  },
+  flygplan: {
+    title: "Tillverkning av flygplan",
+    intro: "Flygplan byggs av delar som tillverkas på många ställen och fogas samman i en slutmontering.",
+    items: [
+      { name: "Konstruktion och vindtunnel", meta: "Steg 1", text: "Flygplanet ritas och modeller provas i vindtunnel. Flygande prototyper visar om konstruktionen fungerar." },
+      { name: "Delar och underleverantörer", meta: "Steg 2", text: "Vingar, flygkropp och stjärtparti byggdes i olika verkstäder. Spitfire-delar spreds ut på många mindre fabriker för att minska risken vid bombanfall." },
+      { name: "Delmontering i fixturer", meta: "Steg 3", text: "Delarna byggs i fixturer som håller allt på rätt plats, så att delar från olika fabriker passar ihop." },
+      { name: "Slutmontering", meta: "Steg 4", text: "Vingar och flygkropp fogas samman, och motor, propeller och instrument monteras. Stora fabriker använde löpande band." },
+      { name: "Provflygning", meta: "Steg 5", text: "Varje flygplan provflygs av en provpilot innan det lämnas över till flygvapnet." },
+      { name: "Exempel: produktion i stor skala", meta: "Skala", text: "Ford byggde tunga bombplan på ett löpande band, och som mest lämnade ett plan per timme fabriken.", stats: [["~8 700","B-24 (Willow Run)"],["~20 000","Spitfire (alla)"],["Spridd","Spitfire-metod"]] }
+    ]
+  }
+};
+
+const ORDER = ["vapen","stridsvagnar","sjo","flygplan"];
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function build(key) {
+  const d = DATA[key];
+  const cards = d.items.map(i => `
+    <article class="card">
+      <h3>${esc(i.name)}</h3>
+      <div class="meta">${esc(i.meta)}</div>
+      <p>${esc(i.text)}</p>
+      ${i.stats ? `<div class="stats">${i.stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>` : ""}
+    </article>`).join("");
+  const others = ORDER.filter(k => k !== key)
+    .map(k => `<a href="#${k}">${esc(DATA[k].title)}</a>`).join("");
+  document.getElementById("view-" + key).innerHTML = `
+    <div class="page-head"><div class="wrap">
+      <div class="crumbs"><a href="#start">Start</a> / ${esc(d.title)}</div>
+      <h1>${esc(d.title)}</h1>
+      <p>${esc(d.intro)}</p>
+    </div></div>
+    <div class="wrap"><div class="grid">${cards}</div></div>
+    <div class="other"><div class="wrap">
+      <h2>Utforska fler kategorier</h2>
+      <div class="chips">${others}</div>
+    </div></div>`;
+}
+
+ORDER.forEach(build);
+
+function route() {
+  let key = location.hash.replace("#", "");
+  if (key !== "start" && !ORDER.includes(key)) key = "start";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("show", v.id === "view-" + key));
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const on = a.dataset.link === key;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const t = DATA[key] ? DATA[key].title : "Tillverkning";
+  document.title = "War Thunder — " + t;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
 </body>
 </html>
