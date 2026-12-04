@@ -147,7 +147,7 @@ Yuki - Sjukanmälan.
 
 -----------------------------------------------------------------------------------------------------------------------------
 
-2026/12/02:
+2026/12/04:
 Idag fortsatte vi att arbeta med projektet, både enskilt och i grupp. Vi fortsatte även att arbeta med webbplatsens design, införlivade nya idéer och utvecklade ett nytt perspektiv på genomförandet och webbplatsens framtid.
 
 Oleksii - fortsatte arbeta med webbplatsens förstasida, närmare bestämt dess design och kodning, med hjälp av smidiga verktyg som GitHub och Visual Studio Code.
