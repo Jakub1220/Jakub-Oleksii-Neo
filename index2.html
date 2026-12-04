@@ -121,10 +121,12 @@ main, .foot { margin-left: var(--side); }
     <a class="brand" href="#start">WAR <span>THUNDER</span> Fan Hub</a>
     <nav class="links" aria-label="Huvudmeny">
       <a href="#start" data-link="start">Start</a>
-      <a href="#vapen" data-link="vapen">Vapen</a>
-      <a href="#stridsvagnar" data-link="stridsvagnar">Stridsvagnar</a>
-      <a href="#sjo" data-link="sjo">Båtar &amp; ubåtar</a>
-      <a href="#flygplan" data-link="flygplan">Flygplan</a>
+      <a href="#vapen" data-link="vapen">Militära vapen</a>
+      <a href="#stridsvagnar" data-link="stridsvagnar">Militära stridsvagnar</a>
+      <a href="#bilar" data-link="bilar">Militära bilar</a>
+      <a href="#batar" data-link="batar">Militära båtar</a>
+      <a href="#ubatar" data-link="ubatar">Militära ubåtar</a>
+      <a href="#flygplan" data-link="flygplan">Militära flygplan</a>
     </nav>
   </div>
 </header>
@@ -135,32 +137,44 @@ main, .foot { margin-left: var(--side); }
     <div class="hero">
       <div class="wrap">
         <h1>Så tillverkades stridsmaskinerna.</h1>
-        <p>En översikt över hur vapen, stridsvagnar, fartyg och flygplan byggdes. Sidan handlar om industri och historia, inte om byggbeskrivningar. Välj en kategori.</p>
+        <p>En översikt över hur militär utrustning byggdes: vapen, stridsvagnar, bilar, örlogsfartyg, ubåtar och stridsflygplan. Sidan handlar om industri och historia, inte om byggbeskrivningar. Välj en kategori.</p>
       </div>
     </div>
     <div class="wrap">
       <div class="tiles">
         <a class="tile" href="#vapen">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30h34l6-6h12v8H46l-4 4H30l-4 14h-8l3-14H6z"/></svg>
-          <h2>Vapen</h2>
+          <h2>Militära vapen</h2>
           <p>Från ritning till färdigt vapen på löpande band.</p>
           <span class="go">Se tillverkningen →</span>
         </a>
         <a class="tile" href="#stridsvagnar">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30h26l4-8h16M36 30V22h10"/><rect x="8" y="30" width="46" height="14" rx="7"/><circle cx="18" cy="37" r="2"/><circle cx="31" cy="37" r="2"/><circle cx="44" cy="37" r="2"/></svg>
-          <h2>Stridsvagnar</h2>
+          <h2>Militära stridsvagnar</h2>
           <p>Skrov, torn och motor som sätts ihop i fabriken.</p>
           <span class="go">Se tillverkningen →</span>
         </a>
-        <a class="tile" href="#sjo">
+        <a class="tile" href="#bilar">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52M10 40l4-12h26l10 12M20 28l4-8h12l4 8"/><circle cx="18" cy="44" r="5"/><circle cx="46" cy="44" r="5"/></svg>
+          <h2>Militära bilar</h2>
+          <p>Chassi, drivlina och löpande band för jeepar och lastbilar.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+        <a class="tile" href="#batar">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52l-8 10H14zM20 40V28h20v12M28 28V16h8v12"/></svg>
-          <h2>Båtar &amp; ubåtar</h2>
-          <p>Varv, sektioner, sjösättning och provturer.</p>
+          <h2>Militära båtar</h2>
+          <p>Varv, kölsträckning, sektioner och sjösättning.</p>
+          <span class="go">Se tillverkningen →</span>
+        </a>
+        <a class="tile" href="#ubatar">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 38c0-6 8-10 26-10s26 4 26 10-8 10-26 10S6 44 6 38zM26 28v-8h10v8M32 20v-8h6"/></svg>
+          <h2>Militära ubåtar</h2>
+          <p>Tryckskrov, sektioner och dykprov.</p>
           <span class="go">Se tillverkningen →</span>
         </a>
         <a class="tile" href="#flygplan">
           <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c2 0 3 3 3 7v14l24 12v6L35 38v10l7 5v5l-10-3-10 3v-5l7-5V38L5 45v-6l24-12V13c0-4 1-7 3-7z"/></svg>
-          <h2>Flygplan</h2>
+          <h2>Militära flygplan</h2>
           <p>Delar från många fabriker blir ett flygplan.</p>
           <span class="go">Se tillverkningen →</span>
         </a>
@@ -171,14 +185,16 @@ main, .foot { margin-left: var(--side); }
   <!-- KATEGORISIDOR (fylls av JavaScript) -->
   <section class="view" id="view-vapen"></section>
   <section class="view" id="view-stridsvagnar"></section>
-  <section class="view" id="view-sjo"></section>
+  <section class="view" id="view-bilar"></section>
+  <section class="view" id="view-batar"></section>
+  <section class="view" id="view-ubatar"></section>
   <section class="view" id="view-flygplan"></section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <p>Tillverkning av stridsmaskiner och vapen</p>
-    <a class="btn" href="html1.html">Tillbaka till huvudsidan</a>
+     <a class="btn" href="html1.html">Tillbaka till huvudsidan</a>
   </div>
 </footer>
 
@@ -186,18 +202,18 @@ main, .foot { margin-left: var(--side); }
 /* Lägg till eller ändra innehåll här. Varje post blir ett kort. */
 const DATA = {
   vapen: {
-    title: "Tillverkning av vapen",
-    intro: "Hur handeldvapen och tyngre vapen gick från verkstadsarbete till industriell massproduktion. Sidan beskriver industrin och historien, inte byggbeskrivningar.",
+    title: "Tillverkning av militära vapen",
+    intro: "Hur militära handeldvapen och tyngre vapen gick från verkstadsarbete till industriell massproduktion. Sidan beskriver industrin och historien, inte byggbeskrivningar.",
     items: [
       { name: "Konstruktion och prov", meta: "Steg 1", text: "Allt börjar med ritningar och prototyper. Armén provar vapnet, och konstruktionen ändras tills det är pålitligt och går att massproducera." },
       { name: "Utbytbara delar", meta: "Steg 2", text: "Idén om utbytbara delar gjorde att delar från olika fabriker passade ihop och att reparationer i fält blev enkla. Det kräver noggrann mätning och kvalitetskontroll." },
       { name: "Bearbetning eller pressning", meta: "Steg 3", text: "Delar tillverkades genom metallbearbetning eller genom pressning av plåt. Pressade delar gick snabbare och billigare, vilket MG 42 är ett känt exempel på." },
       { name: "Montering och besiktning", meta: "Steg 4", text: "Delarna monterades på löpande band. Varje vapen kontrollerades och provades innan det godkändes och levererades." },
-      { name: "Exempel: M1 Garand", meta: "Skala", text: "Tillverkades i USA av bland andra Springfield Armory och Winchester och blev ett av krigets mest tillverkade gevär.", stats: [["5 milj.+","Tillverkade"],["Pressning","MG 42"],["Löpande band","Metod"]] }
+      { name: "Exempel: arméns gevär M1 Garand", meta: "Skala", text: "Den amerikanska arméns standardgevär tillverkades av bland andra Springfield Armory och Winchester. MG 42 är ett militärt exempel på pressade plåtdelar.", stats: [["5 milj.+","Tillverkade"],["Pressning","MG 42"],["Löpande band","Metod"]] }
     ]
   },
   stridsvagnar: {
-    title: "Tillverkning av stridsvagnar",
+    title: "Tillverkning av militära stridsvagnar",
     intro: "En stridsvagn byggs av flera stora delar som ofta kommer från olika fabriker och sätts ihop till slut.",
     items: [
       { name: "Konstruktion och prototyp", meta: "Steg 1", text: "Konstruktörerna avväger pansar, eldkraft och rörlighet. Prototyper provkörs i terräng innan serietillverkningen startar." },
@@ -205,36 +221,61 @@ const DATA = {
       { name: "Torn", meta: "Steg 3", text: "Torn göts i stålgjuterier eller svetsades av plåt. Gjutning gick snabbt när många torn skulle tillverkas." },
       { name: "Motor och drivlina", meta: "Steg 4", text: "Motor och transmission byggdes ofta i separata fabriker och lyftes ned i skrovet vid monteringen." },
       { name: "Slutmontering och provkörning", meta: "Steg 5", text: "Kanon, optik och radio monteras. Varje vagn provkörs och provskjuts innan den lämnar fabriken." },
-      { name: "Exempel: produktionssiffror", meta: "Skala", text: "Siffrorna visar skillnaden mellan massproducerade och dyra, komplicerade konstruktioner.", stats: [["~49 000","M4 Sherman"],["~84 000","T-34 (alla)"],["~1 350","Tiger I"]] }
+      { name: "Exempel: stridsvagnarna Sherman, T-34 och Tiger I", meta: "Skala", text: "Antalet byggda stridsvagnar visar skillnaden mellan massproducerade och dyra, komplicerade konstruktioner.", stats: [["~49 000","M4 Sherman"],["~84 000","T-34 (alla)"],["~1 350","Tiger I"]] }
     ]
   },
-  sjo: {
-    title: "Tillverkning av båtar & ubåtar",
-    intro: "Fartyg byggs på varv med bäddar och kranar. Under kriget byggdes många av dem av förtillverkade sektioner.",
+  bilar: {
+    title: "Tillverkning av militära bilar",
+    intro: "Militära jeepar, lastbilar och terrängbilar byggdes i enorma serier. Biltillverkare ställde om sina fabriker till militär produktion under kriget.",
     items: [
-      { name: "Design och planering", meta: "Steg 1", text: "Fartyget ritas i detalj. Planeringen avgör hur skrovet delas upp i sektioner och i vilken ordning de byggs." },
+      { name: "Krav och konstruktion", meta: "Steg 1", text: "Armén ställer krav på bland annat terrängförmåga, hållbarhet och lätt underhåll. Tillverkarna bygger prototyper som provas hårt innan en modell väljs." },
+      { name: "Chassi", meta: "Steg 2", text: "Grunden är en stark ram av stål som bär motor, drivlina och kaross. Ramen tillverkas av pressade och nitade eller svetsade profiler." },
+      { name: "Motor och drivlina", meta: "Steg 3", text: "Fyrhjulsdrift och hög markfrigång gör bilen användbar i terräng. Motor, växellåda och axlar byggdes ofta i egna avdelningar eller hos underleverantörer." },
+      { name: "Enkel plåtkaross", meta: "Steg 4", text: "Karossen gjordes av platta och enkla plåtdelar som gick snabbt att pressa och montera. Det sparade både tid och material." },
+      { name: "Löpande band och provkörning", meta: "Steg 5", text: "Fordonen monterades på löpande band. Varje fordon provkördes innan det levererades till armén." },
+      { name: "Exempel: arméjeepen och lastbilen GMC CCKW", meta: "Skala", text: "Arméjeepen byggdes av både Willys och Ford med utbytbara delar. Lastbilen GMC CCKW blev den amerikanska arméns arbetshäst för trupptransport och förnödenheter.", stats: [["~640 000","Jeep (Willys+Ford)"],["~560 000","GMC CCKW"],["Utbytbara","Delar"]] }
+    ]
+  },
+  batar: {
+    title: "Tillverkning av militära båtar",
+    intro: "Örlogsfartyg som jagare och kryssare byggs på varv med bäddar och kranar. Under kriget byggdes många av dem av förtillverkade sektioner, och mindre stridsbåtar kunde byggas på små varv.",
+    items: [
+      { name: "Design och planering", meta: "Steg 1", text: "Krigsfartyget ritas i detalj. Konstruktörerna avväger fart, pansar och artilleri, och planeringen avgör hur skrovet delas upp i sektioner." },
       { name: "Kölsträckning", meta: "Steg 2", text: "Bygget börjar med kölen, fartygets ryggrad. Från den byggs sedan spant och skrov upp." },
-      { name: "Skrov av sektioner", meta: "Steg 3", text: "Skroven byggdes av sektioner som tillverkades inomhus och lyftes på plats med kranar. Ubåtar har ett tryckskrov som tål vattentrycket, och de sena tyska ubåtarna byggdes av sektioner från flera varv." },
-      { name: "Sjösättning", meta: "Steg 4", text: "Skrovet sjösätts och färdigställs vid kaj. Då monteras maskineri, utrustning, elsystem och inredning." },
-      { name: "Provturer", meta: "Steg 5", text: "Besättningen provar fartyget till sjöss. Ubåtar provas även under vatten innan de tas i tjänst." },
-      { name: "Exempel: Liberty-fartyg", meta: "Skala", text: "Amerikanska lastfartyg som byggdes i stora serier med svetsade förtillverkade sektioner.", stats: [["~2 700","Byggda"],["~4 dagar","Snabbaste bygget"],["Sektioner","Metod"]] }
+      { name: "Skrov av sektioner", meta: "Steg 3", text: "Skroven byggdes av sektioner som tillverkades inomhus och lyftes på plats med kranar. Större fartyg fick pansarplåt på utsatta delar, och svetsning gjorde bygget snabbare än nitning." },
+      { name: "Sjösättning och utrustning", meta: "Steg 4", text: "Skrovet sjösätts och färdigställs vid kaj. Då monteras maskineri, artilleritorn, eldledning, radar och inredning." },
+      { name: "Provturer", meta: "Steg 5", text: "Besättningen provar fartyget till sjöss, bland annat fart, styrning och provskjutning, innan det tas i tjänst i flottan." },
+      { name: "Mindre båtar", meta: "Variant", text: "Små och snabba stridsbåtar, som amerikanska PT-båtar, hade träskrov och kunde byggas på mindre varv och av båtbyggare." },
+      { name: "Exempel: jagarna i Fletcher-klassen", meta: "Skala", text: "Örlogsfartyg för den amerikanska flottan som byggdes i stora serier på flera varv och användes i Stilla havet.", stats: [["175","Byggda"],["Flera varv","Metod"],["1942","Första i tjänst"]] }
+    ]
+  },
+  ubatar: {
+    title: "Tillverkning av militära ubåtar",
+    intro: "Militära ubåtar är bland de mest komplicerade fartygen att bygga, eftersom skrovet måste tåla vattentryck och allt ska rymmas på mycket liten yta.",
+    items: [
+      { name: "Konstruktion", meta: "Steg 1", text: "Krigsubåten ritas så att den kan dyka, hålla sig dold under ytan och ge besättningen plats att leva och arbeta. Varje kubikmeter planeras." },
+      { name: "Tryckskrov", meta: "Steg 2", text: "Kärnan är ett tryckskrov av tjock stålplåt som tål vattentrycket. Det omges av ett yttre skrov som ger ubåten dess form." },
+      { name: "Sektionsbygge", meta: "Steg 3", text: "Ubåtar byggdes ofta av sektioner. De sena tyska ubåtarna av typ XXI byggdes av förtillverkade sektioner på flera varv och sattes ihop på ett slutvarv." },
+      { name: "Sjösättning och utrustning", meta: "Steg 4", text: "Efter sjösättningen monteras motorer, batterier och instrument. Trångt utrymme gör att monteringen måste planeras noggrant." },
+      { name: "Provturer och dykprov", meta: "Steg 5", text: "Ubåten provas först på ytan och därefter under vatten. Tryckskrovet och alla genomföringar kontrolleras innan den tas i tjänst." },
+      { name: "Exempel: tyska krigsubåtar typ VII och XXI", meta: "Skala", text: "Typ VII var arbetshästen i slaget om Atlanten. Typ XXI var tänkt att byggas snabbare med sektionsmetoden.", stats: [["700+","Typ VII byggda"],["8","Sektioner (typ XXI)"],["Flera varv","Metod"]] }
     ]
   },
   flygplan: {
-    title: "Tillverkning av flygplan",
-    intro: "Flygplan byggs av delar som tillverkas på många ställen och fogas samman i en slutmontering.",
+    title: "Tillverkning av militära flygplan",
+    intro: "Stridsflygplan byggs av delar som tillverkas på många ställen och fogas samman i en slutmontering.",
     items: [
       { name: "Konstruktion och vindtunnel", meta: "Steg 1", text: "Flygplanet ritas och modeller provas i vindtunnel. Flygande prototyper visar om konstruktionen fungerar." },
       { name: "Delar och underleverantörer", meta: "Steg 2", text: "Vingar, flygkropp och stjärtparti byggdes i olika verkstäder. Spitfire-delar spreds ut på många mindre fabriker för att minska risken vid bombanfall." },
       { name: "Delmontering i fixturer", meta: "Steg 3", text: "Delarna byggs i fixturer som håller allt på rätt plats, så att delar från olika fabriker passar ihop." },
       { name: "Slutmontering", meta: "Steg 4", text: "Vingar och flygkropp fogas samman, och motor, propeller och instrument monteras. Stora fabriker använde löpande band." },
       { name: "Provflygning", meta: "Steg 5", text: "Varje flygplan provflygs av en provpilot innan det lämnas över till flygvapnet." },
-      { name: "Exempel: produktion i stor skala", meta: "Skala", text: "Ford byggde tunga bombplan på ett löpande band, och som mest lämnade ett plan per timme fabriken.", stats: [["~8 700","B-24 (Willow Run)"],["~20 000","Spitfire (alla)"],["Spridd","Spitfire-metod"]] }
+      { name: "Exempel: bombplanet B-24 och jaktplanet Spitfire", meta: "Skala", text: "Ford byggde bombplanet B-24 Liberator på ett löpande band, och som mest lämnade ett plan per timme fabriken. Jaktplanet Spitfire byggdes i spridda fabriker.", stats: [["~8 700","B-24 (Willow Run)"],["~20 000","Spitfire (alla)"],["Spridd","Spitfire-metod"]] }
     ]
   }
 };
 
-const ORDER = ["vapen","stridsvagnar","sjo","flygplan"];
+const ORDER = ["vapen","stridsvagnar","bilar","batar","ubatar","flygplan"];
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
