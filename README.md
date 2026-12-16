@@ -1,4 +1,4 @@
-# Jakub-Oleksii-Neo-Yuki.
+# Jakub-Oleksii-Neo-Yuki
 
 SVE:
 Vår tema är om War Thunder. 
