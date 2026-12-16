@@ -157,3 +157,21 @@ Jacob - fortsätter arbeta med projektet och webbplatsstrukturen, liksom med kod
 Yuki - Sjukanmälan.
 
 Neo - Sjukanmälan.
+
+Slutrapport --- 2026/12/16:
+Denna termin har vår grupp – som består av Oleksii, Jakob, Neo och Yuki – samarbetat kring ett projekt för webbplatsutveckling. 
+För att optimera arbetsflödet fördelade vi ansvarsområdena mellan oss. Varje gruppmedlem arbetade i sin egen takt med sin tilldelade del; de specifika uppgifter som utfördes av respektive medlem är följande: 
+
+Oleksii - arbetade med koden och skapandet av webbplatsens förstasida, i samarbete med Neo (de verktyg han använde finns förtecknade i tidigare rapporter). 
+
+Neo - arbetade också med koden och skapandet av förstasidan, med huvudfokus på den visuella utformningen; han bistod dessutom övriga gruppmedlemmar aktivt i designprocessen (de verktyg han använde finns förtecknade i tidigare rapporter).
+
+Jacob - arbetade med den andra delen av webbplatsen, som finns i arkivet tillsammans med den första delen; han samarbetade aktivt med gruppen och gjorde betydande framsteg i arbetet med att skapa webbplatsen (de verktyg han använde finns förtecknade i tidigare rapporter).
+
+Yuki - arbetade med den sista sidan på webbplatsen; hans uppgift var att skapa den tredje och sista delen av webbplatsen (de verktyg han använde finns förtecknade i tidigare rapporter).
+
+Sammanfattning/Slutsatser:
+Det var en intressant termin för vårt team; vi samarbetade kring skapandet av en webbplats/ett projekt om datorspelet *War Thunder*. Utöver en mängd nya erfarenheter och gott samarbete stötte vi dock på en del utmaningar. Flera gruppmedlemmar var ofta sjuka, vilket fördröjde programmeringsarbetet; som en följd av detta är projektet inte färdigställt. Dessutom arbetade Yuki till stor del isolerat med en tredje sida, men eftersom den aldrig integrerades i huvudprojektet finns den inte med.
+Enligt Oleksii gjorde vi ändå ett utmärkt arbete med att bygga webbplatsen, och vi fick ovärderlig erfarenhet av både lagarbete och programmering med moderna verktyg. 
+
+P.S. De flesta rapporterna i detta dokument är skrivna av Oleksii; hör gärna av dig till honom om du har några frågor.
